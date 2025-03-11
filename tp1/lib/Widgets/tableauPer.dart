@@ -25,31 +25,49 @@ class ElementChimiqueWidget extends StatelessWidget {
       height: 80.0, // Hauteur fixe pour maintenir la forme carrée
       margin: const EdgeInsets.all(4.0),
       decoration: BoxDecoration(
-        color: backgroundColor ??
-            Colors.blueGrey, // Couleur par défaut si aucune n'est fournie
+        color: backgroundColor ?? Colors.blueGrey, // Couleur par défaut
         borderRadius: BorderRadius.circular(8),
       ),
-      child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
+      child: Stack(
+        children: [
+          Positioned(
+            top: 4.0,
+            left: 4.0,
+            child: Text(
               element.numeroAtomique.toStringAsFixed(0),
-              style: TextStyle(fontSize: 12, color: Colors.white),
+              style: TextStyle(fontSize: 12, color: Colors.black),
             ),
-            Text(
-              element.symbole,
-              style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white),
+          ),
+          // Masse atomique en haut à droite
+          Positioned(
+            top: 4.0,
+            right: 4.0,
+            child: Text(
+              element.masseAtomique != null
+                  ? element.masseAtomique!.toStringAsFixed(2)
+                  : '',
+              style: TextStyle(fontSize: 12, color: Colors.black),
             ),
-            Text(
-              element.nom,
-              style: TextStyle(fontSize: 10, color: Colors.white),
+          ),
+          Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  element.symbole,
+                  style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black),
+                ),
+                Text(
+                  element.nom,
+                  style: TextStyle(fontSize: 10, color: Colors.black),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -67,6 +85,7 @@ class TableView extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        centerTitle: true,
         title: Text('Tableau Périodique'),
       ),
       body: Padding(

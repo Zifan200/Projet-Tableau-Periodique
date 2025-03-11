@@ -5,26 +5,28 @@ class ElementChimique {
   final String symbole;
   final String nom;
   final String? cpkHex;
+  final double? masseAtomique;
 
-  // Constructeur de la classe
   ElementChimique({
     required this.numeroAtomique,
     required this.symbole,
     required this.nom,
     this.cpkHex,
+    this.masseAtomique,
   });
 
-  // Fonction pour parser un élément chimique à partir du JSON
   factory ElementChimique.fromJson(Map<String, dynamic> json) {
     return ElementChimique(
       numeroAtomique: (json['number'] as int).toDouble(),
       symbole: json['symbol'],
       nom: json['name'],
       cpkHex: json['cpk-hex'],
+      masseAtomique: json['atomic_mass'] != null
+          ? (json['atomic_mass'] as num).toDouble()
+          : null,
     );
   }
 
-  // Fonction pour parser le JSON et extraire la liste des éléments chimiques
   static List<ElementChimique> fromJsonList(String jsonString) {
     final Map<String, dynamic> data = jsonDecode(jsonString);
     final List<dynamic> elementsJson = data['elements'];
