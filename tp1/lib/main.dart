@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'PeriodicTableJSON.json.dart';
 import 'package:tp1/Widgets/tableauPer.dart';
 
 void main() {
@@ -32,7 +33,7 @@ class MyHomePage extends StatelessWidget {
       appBar: AppBar(
         title: Text(title),
       ),
-      body: TableView(),
+      body: TableView(jsonTablePer: jsonTablePer),
     );
   }
 }
