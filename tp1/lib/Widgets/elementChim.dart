@@ -8,6 +8,12 @@ class ElementChimique {
   final double? masseAtomique;
   final int xpos;
   final int ypos;
+  final double? boil;
+  final double? melt;
+  final String? category;
+  final String? phase;
+  final String? discoveredBy;
+  final String? description;
 
   ElementChimique({
     required this.numeroAtomique,
@@ -17,6 +23,12 @@ class ElementChimique {
     this.masseAtomique,
     required this.xpos,
     required this.ypos,
+    this.boil,
+    this.melt,
+    this.category,
+    this.phase,
+    this.discoveredBy,
+    this.description,
   });
 
   factory ElementChimique.fromJson(Map<String, dynamic> json) {
@@ -30,6 +42,12 @@ class ElementChimique {
           : null,
       xpos: json['xpos'] ?? 0,
       ypos: json['ypos'] ?? 0,
+      boil: json['boil'] != null ? (json['boil'] as num).toDouble() : null,
+      melt: json['melt'] != null ? (json['melt'] as num).toDouble() : null,
+      category: json['category'],
+      phase: json['phase'],
+      discoveredBy: json['discovered_by'],
+      description: json['description'],
     );
   }
 
