@@ -5,19 +5,20 @@ class ElementChimiqueWidget extends StatelessWidget {
   final ElementChimique element;
   final double cellHeight;
   final double cellWidth;
+  final List<ElementChimique> elements;
 
   const ElementChimiqueWidget(
       {Key? key,
       required this.element,
       required this.cellHeight,
-      required this.cellWidth})
+      required this.cellWidth,
+      required this.elements})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     Color? backgroundColor;
 
-    // Définir la couleur de fond en fonction du cpkHex de l'élément
     if (element.cpkHex != null && element.cpkHex!.isNotEmpty) {
       try {
         backgroundColor = Color(int.parse('0xFF${element.cpkHex}'));
@@ -35,7 +36,18 @@ class ElementChimiqueWidget extends StatelessWidget {
           showDialog(
             context: context,
             builder: (context) => AlertDialog(
-              title: Text(element.nom),
+              title: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(element.nom),
+                  IconButton(
+                    icon: Icon(Icons.close),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                ],
+              ),
               content: SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,19 +64,32 @@ class ElementChimiqueWidget extends StatelessWidget {
                     Text('Découvert par: ${element.discoveredBy ?? 'Inconnu'}'),
                     Text(
                         'Description: ${element.description ?? 'Aucune description'}'),
-                    Text(
-                        'CPK Hex: ${element.cpkHex ?? 'N/A'}'), // Affichage du CPK hex
+                    Text('Fait: ${element.fait ?? 'Inconnu'}'),
+                    // Ajouter la Row avec tous les éléments et permettre le défilement horizontal
+                    SizedBox(height: 20), // Espacement avant la Row
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: elements.map((e) {
+                          return Padding(
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 8.0),
+                            child: Column(
+                              children: [
+                                Text(e.symbole,
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold)),
+                                Text(e.nom),
+                              ],
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ),
                   ],
                 ),
               ),
-              actions: [
-                TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                  child: Text('Fermer'),
-                ),
-              ],
             ),
           );
         },
@@ -153,6 +178,8 @@ class TableView extends StatelessWidget {
                     element: element,
                     cellHeight: cellHeight,
                     cellWidth: cellWidth,
+                    elements:
+                        elements, // Passer les éléments pour l'affichage dans la Row
                   );
                 }).toList(),
               ),

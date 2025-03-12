@@ -14,6 +14,7 @@ class ElementChimique {
   final String? phase;
   final String? discoveredBy;
   final String? description;
+  final String? fait; // Ajout de la propriété 'fait'
 
   ElementChimique({
     required this.numeroAtomique,
@@ -29,6 +30,7 @@ class ElementChimique {
     this.phase,
     this.discoveredBy,
     this.description,
+    this.fait, // Ajout dans le constructeur
   });
 
   factory ElementChimique.fromJson(Map<String, dynamic> json) {
@@ -48,6 +50,7 @@ class ElementChimique {
       phase: json['phase'],
       discoveredBy: json['discovered_by'],
       description: json['description'],
+      fait: json['fait'], // Récupération de la valeur "fait" du JSON
     );
   }
 
