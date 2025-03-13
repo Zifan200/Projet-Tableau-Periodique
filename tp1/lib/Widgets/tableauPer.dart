@@ -137,7 +137,7 @@ class ElementChimiqueWidget extends StatelessWidget {
                 left: 4.0,
                 child: Text(
                   element.numeroAtomique.toStringAsFixed(0),
-                  style: TextStyle(fontSize: 12, color: Colors.black),
+                  style: TextStyle(fontSize: 10, color: Colors.black),
                 ),
               ),
               Positioned(
@@ -147,7 +147,7 @@ class ElementChimiqueWidget extends StatelessWidget {
                   element.masseAtomique != null
                       ? element.masseAtomique!.toStringAsFixed(2)
                       : '',
-                  style: TextStyle(fontSize: 12, color: Colors.black),
+                  style: TextStyle(fontSize: 10, color: Colors.black),
                 ),
               ),
               Center(
@@ -157,13 +157,13 @@ class ElementChimiqueWidget extends StatelessWidget {
                     Text(
                       element.symbole,
                       style: TextStyle(
-                          fontSize: 18,
+                          fontSize: 15,
                           fontWeight: FontWeight.bold,
                           color: Colors.black),
                     ),
                     Text(
                       element.nom,
-                      style: TextStyle(fontSize: 10, color: Colors.black),
+                      style: TextStyle(fontSize: 9, color: Colors.black),
                     ),
                   ],
                 ),
@@ -186,15 +186,13 @@ class TableView extends StatelessWidget {
     final elements = ElementChimique.fromJsonList(jsonTablePer);
 
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        title: Text('Tableau Périodique'),
-      ),
       body: LayoutBuilder(
         builder: (context, constraints) {
-          double cellHeight = constraints.maxHeight /
-              10; // Diviser l'espace vertical par 10 lignes
-          double cellWidth = 80.0; // Largeur fixe pour chaque élément
+          double cellHeight = (constraints.maxHeight / 10).roundToDouble();
+          double cellWidth = 66.0;
+
+          print('cellHeight: $cellHeight');
+          print('cellWidth: $cellWidth');
 
           return SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -207,8 +205,7 @@ class TableView extends StatelessWidget {
                     element: element,
                     cellHeight: cellHeight,
                     cellWidth: cellWidth,
-                    elements:
-                        elements, // Passer les éléments pour l'affichage dans le carrousel
+                    elements: elements,
                   );
                 }).toList(),
               ),
