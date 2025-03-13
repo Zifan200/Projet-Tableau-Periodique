@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tp1/Widgets/elementChim.dart';
 
-import 'package:flutter/material.dart';
-import 'package:tp1/Widgets/elementChim.dart';
-
 class ElementChimiqueWidget extends StatelessWidget {
   final ElementChimique element;
   final double cellHeight;
@@ -11,12 +8,11 @@ class ElementChimiqueWidget extends StatelessWidget {
   final List<ElementChimique> elements;
 
   const ElementChimiqueWidget(
-      {Key? key,
+      {super.key,
       required this.element,
       required this.cellHeight,
       required this.cellWidth,
-      required this.elements})
-      : super(key: key);
+      required this.elements});
 
   @override
   Widget build(BuildContext context) {

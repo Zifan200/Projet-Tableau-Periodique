@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'PeriodicTableJSON.json.dart';
+import 'package:tp1/PeriodicTableJSON.json.dart';
 import 'package:tp1/Widgets/tableauPer.dart';
 
 void main() {
@@ -17,23 +17,75 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const MyHomePage(title: 'CAL tableau périodique'),
+      home: const MyHomePageWithHamburger(title: 'CAL tableau périodique'),
     );
   }
 }
 
-class MyHomePage extends StatelessWidget {
-  final String title;
+class MyHomePageWithHamburger extends StatelessWidget {
+  const MyHomePageWithHamburger({super.key, required this.title});
 
-  const MyHomePage({super.key, required this.title});
+  final String title;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(title),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            const SizedBox(width: 10),
+            Text(title),
+          ],
+        ),
       ),
-      body: TableView(jsonTablePer: jsonTablePer),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            // Réduction de la hauteur du DrawerHeader
+            Container(
+              height: 120, // Ajuste cette valeur pour changer la hauteur
+              color: Colors.lightBlue,
+              child: const Center(
+                child: Text(
+                  'Menu',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                  ),
+                ),
+              ),
+            ),
+            ExpansionTile(
+              title: const Text('Menu Déroulant'),
+              children: [
+                ListTile(
+                  title: const Text('Élément'),
+                  onTap: () {
+                    // Action pour Sous-menu 1
+                  },
+                ),
+                ListTile(
+                  title: const Text('Ébullition'),
+                  onTap: () {
+                    // Action pour Sous-menu 2
+                  },
+                ),
+                ListTile(
+                  title: const Text('Fusion'),
+                  onTap: () {
+                    // Action pour Sous-menu 3
+                  },
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      body: TableView(
+        jsonTablePer: jsonTablePer,
+      ),
     );
   }
 }
