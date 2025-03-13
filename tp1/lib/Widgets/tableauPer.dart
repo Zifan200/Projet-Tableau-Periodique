@@ -118,11 +118,17 @@ class ElementChimiqueWidget extends StatelessWidget {
         },
         child: Container(
           width: cellWidth,
-          height: cellHeight,
+          height:
+              cellHeight, // Hauteur égale à largeur pour des cellules carrées
           margin: const EdgeInsets.all(2.0),
           decoration: BoxDecoration(
             color: backgroundColor ?? Colors.blueGrey,
-            borderRadius: BorderRadius.circular(8),
+            // Suppression du BorderRadius pour avoir des coins pointus
+            borderRadius: BorderRadius.zero, // Coins pointus
+            border: Border.all(
+              color: Colors.black, // Couleur de la bordure
+              width: 1.0, // Largeur de la bordure
+            ),
           ),
           child: Stack(
             children: [

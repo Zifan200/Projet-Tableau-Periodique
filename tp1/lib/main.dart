@@ -45,7 +45,7 @@ class MyHomePageWithHamburger extends StatelessWidget {
           children: [
             // Réduction de la hauteur du DrawerHeader
             Container(
-              height: 120, // Ajuste cette valeur pour changer la hauteur
+              height: 120, // Hauteur
               color: Colors.lightBlue,
               child: const Center(
                 child: Text(
