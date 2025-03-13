@@ -36,75 +36,83 @@ class ElementChimiqueWidget extends StatelessWidget {
           showDialog(
             context: context,
             builder: (context) => StatefulBuilder(
-              builder: (context, setState) => AlertDialog(
-                title: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(selectedElement.nom),
-                    IconButton(
-                      icon: Icon(Icons.close),
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                      },
-                    ),
-                  ],
-                ),
-                content: SizedBox(
-                  width: 300,
-                  height: 400,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          height: 100,
-                          child: PageView(
-                            scrollDirection: Axis.horizontal,
-                            children: elements.map((e) {
-                              return GestureDetector(
-                                onTap: () {
-                                  setState(() {
-                                    selectedElement = e;
-                                  });
-                                },
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 8.0),
-                                  child: Column(
-                                    children: [
-                                      Text(e.symbole,
-                                          style: TextStyle(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.bold)),
-                                      Text(e.nom),
-                                    ],
+              builder: (context, setState) {
+                return AlertDialog(
+                  title: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(selectedElement.nom),
+                      IconButton(
+                        icon: Icon(Icons.close),
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                      ),
+                    ],
+                  ),
+                  content: SizedBox(
+                    width: 300,
+                    height: 400,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: 100,
+                            child: PageView.builder(
+                              controller: PageController(
+                                initialPage: elements.indexOf(selectedElement),
+                              ),
+                              scrollDirection: Axis.horizontal,
+                              itemCount: elements.length,
+                              itemBuilder: (context, index) {
+                                ElementChimique element = elements[index];
+                                return GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      selectedElement = element;
+                                    });
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 8.0),
+                                    child: Column(
+                                      children: [
+                                        Text(element.symbole,
+                                            style: TextStyle(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.bold)),
+                                        Text(element.nom),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              );
-                            }).toList(),
+                                );
+                              },
+                            ),
                           ),
-                        ),
-                        SizedBox(height: 20),
-                        Text('Symbole: ${selectedElement.symbole}'),
-                        Text(
-                            'Masse Atomique: ${selectedElement.masseAtomique != null ? selectedElement.masseAtomique!.toStringAsFixed(2) : 'N/A'}'),
-                        Text(
-                            'Point de Fusion: ${selectedElement.melt ?? 'N/A'}'),
-                        Text(
-                            'Point d\'ébullition: ${selectedElement.boil ?? 'N/A'}'),
-                        Text('Catégorie: ${selectedElement.category ?? 'N/A'}'),
-                        Text('Phase: ${selectedElement.phase ?? 'N/A'}'),
-                        Text(
-                            'Découvert par: ${selectedElement.discoveredBy ?? 'Inconnu'}'),
-                        Text(
-                            'Description: ${selectedElement.description ?? 'Aucune description'}'),
-                        Text('Fait: ${selectedElement.fait ?? 'Inconnu'}',
-                            style: TextStyle(fontStyle: FontStyle.italic)),
-                      ],
+                          SizedBox(height: 20),
+                          Text('Symbole: ${selectedElement.symbole}'),
+                          Text(
+                              'Masse Atomique: ${selectedElement.masseAtomique != null ? selectedElement.masseAtomique!.toStringAsFixed(2) : 'N/A'}'),
+                          Text(
+                              'Point de Fusion: ${selectedElement.melt ?? 'N/A'}'),
+                          Text(
+                              'Point d\'ébullition: ${selectedElement.boil ?? 'N/A'}'),
+                          Text(
+                              'Catégorie: ${selectedElement.category ?? 'N/A'}'),
+                          Text('Phase: ${selectedElement.phase ?? 'N/A'}'),
+                          Text(
+                              'Découvert par: ${selectedElement.discoveredBy ?? 'Inconnu'}'),
+                          Text(
+                              'Description: ${selectedElement.description ?? 'Aucune description'}'),
+                          Text('Fait: ${selectedElement.fait ?? 'Inconnu'}',
+                              style: TextStyle(fontStyle: FontStyle.italic)),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ),
+                );
+              },
             ),
           );
         },
