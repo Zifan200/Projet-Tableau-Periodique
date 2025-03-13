@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:tp1/Widgets/elementChim.dart';
 
+import 'package:flutter/material.dart';
+import 'package:tp1/Widgets/elementChim.dart';
+
 class ElementChimiqueWidget extends StatelessWidget {
   final ElementChimique element;
   final double cellHeight;
@@ -32,62 +35,78 @@ class ElementChimiqueWidget extends StatelessWidget {
       left: (element.xpos - 1) * cellWidth,
       child: InkWell(
         onTap: () {
-          // Ouvrir un Dialog pour afficher les informations complètes de l'élément
+          ElementChimique selectedElement = element;
+
           showDialog(
             context: context,
-            builder: (context) => AlertDialog(
-              title: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(element.nom),
-                  IconButton(
-                    icon: Icon(Icons.close),
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                ],
-              ),
-              content: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+            builder: (context) => StatefulBuilder(
+              builder: (context, setState) => AlertDialog(
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Symbole: ${element.symbole}'),
-                    Text(
-                        'Masse Atomique: ${element.masseAtomique != null ? element.masseAtomique!.toStringAsFixed(2) : 'N/A'}'),
-                    Text(
-                        'Point de Fusion: ${element.melt != null ? element.melt! : 'N/A'}'),
-                    Text(
-                        'Point d\'ébullition: ${element.boil != null ? element.boil! : 'N/A'}'),
-                    Text('Catégorie: ${element.category ?? 'N/A'}'),
-                    Text('Phase: ${element.phase ?? 'N/A'}'),
-                    Text('Découvert par: ${element.discoveredBy ?? 'Inconnu'}'),
-                    Text(
-                        'Description: ${element.description ?? 'Aucune description'}'),
-                    Text('Fait: ${element.fait ?? 'Inconnu'}'),
-                    // Ajouter la Row avec tous les éléments et permettre le défilement horizontal
-                    SizedBox(height: 20), // Espacement avant la Row
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: elements.map((e) {
-                          return Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 8.0),
-                            child: Column(
-                              children: [
-                                Text(e.symbole,
-                                    style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold)),
-                                Text(e.nom),
-                              ],
-                            ),
-                          );
-                        }).toList(),
-                      ),
+                    Text(selectedElement.nom),
+                    IconButton(
+                      icon: Icon(Icons.close),
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
                     ),
                   ],
+                ),
+                content: SizedBox(
+                  width: 300,
+                  height: 400,
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          height: 100,
+                          child: PageView(
+                            scrollDirection: Axis.horizontal,
+                            children: elements.map((e) {
+                              return GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    selectedElement = e;
+                                  });
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8.0),
+                                  child: Column(
+                                    children: [
+                                      Text(e.symbole,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.bold)),
+                                      Text(e.nom),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            }).toList(),
+                          ),
+                        ),
+                        SizedBox(height: 20),
+                        Text('Symbole: ${selectedElement.symbole}'),
+                        Text(
+                            'Masse Atomique: ${selectedElement.masseAtomique != null ? selectedElement.masseAtomique!.toStringAsFixed(2) : 'N/A'}'),
+                        Text(
+                            'Point de Fusion: ${selectedElement.melt ?? 'N/A'}'),
+                        Text(
+                            'Point d\'ébullition: ${selectedElement.boil ?? 'N/A'}'),
+                        Text('Catégorie: ${selectedElement.category ?? 'N/A'}'),
+                        Text('Phase: ${selectedElement.phase ?? 'N/A'}'),
+                        Text(
+                            'Découvert par: ${selectedElement.discoveredBy ?? 'Inconnu'}'),
+                        Text(
+                            'Description: ${selectedElement.description ?? 'Aucune description'}'),
+                        Text('Fait: ${selectedElement.fait ?? 'Inconnu'}',
+                            style: TextStyle(fontStyle: FontStyle.italic)),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -179,7 +198,7 @@ class TableView extends StatelessWidget {
                     cellHeight: cellHeight,
                     cellWidth: cellWidth,
                     elements:
-                        elements, // Passer les éléments pour l'affichage dans la Row
+                        elements, // Passer les éléments pour l'affichage dans le carrousel
                   );
                 }).toList(),
               ),
