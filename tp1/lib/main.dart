@@ -22,10 +22,27 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class MyHomePageWithHamburger extends StatelessWidget {
+class MyHomePageWithHamburger extends StatefulWidget {
   const MyHomePageWithHamburger({super.key, required this.title});
 
   final String title;
+
+  @override
+  State<MyHomePageWithHamburger> createState() =>
+      _MyHomePageWithHamburgerState();
+}
+
+class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
+  bool showSlider = false;
+  double sliderValue = 0;
+  String sliderLabel = ''; // Variable to hold the label for the slider
+
+  void toggleSlider(bool isVisible, String label) {
+    setState(() {
+      showSlider = isVisible;
+      sliderLabel = label; // Set the label when toggling the slider
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +52,7 @@ class MyHomePageWithHamburger extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             const SizedBox(width: 10),
-            Text(title),
+            Text(widget.title),
           ],
         ),
       ),
@@ -43,9 +60,8 @@ class MyHomePageWithHamburger extends StatelessWidget {
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-            // Réduction de la hauteur du DrawerHeader
             Container(
-              height: 120, // Hauteur
+              height: 120,
               color: Colors.lightBlue,
               child: const Center(
                 child: Text(
@@ -63,19 +79,20 @@ class MyHomePageWithHamburger extends StatelessWidget {
                 ListTile(
                   title: const Text('Élément'),
                   onTap: () {
-                    // Action pour Sous-menu 1
+                    toggleSlider(
+                        false, ''); // Hide the slider and clear the label
                   },
                 ),
                 ListTile(
                   title: const Text('Ébullition'),
                   onTap: () {
-                    // Action pour Sous-menu 2
+                    toggleSlider(true, 'Ébullition'); // Show slider with label
                   },
                 ),
                 ListTile(
                   title: const Text('Fusion'),
                   onTap: () {
-                    // Action pour Sous-menu 3
+                    toggleSlider(true, 'Fusion'); // Show slider with label
                   },
                 ),
               ],
@@ -83,8 +100,42 @@ class MyHomePageWithHamburger extends StatelessWidget {
           ],
         ),
       ),
-      body: TableView(
-        jsonTablePer: jsonTablePer,
+      body: Column(
+        children: [
+          Expanded(
+            child: TableView(
+              jsonTablePer: jsonTablePer,
+            ),
+          ),
+          if (showSlider)
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Text(sliderLabel), // Display the label here
+                      Expanded(
+                        child: Slider(
+                          value: sliderValue,
+                          min: 0,
+                          max: 100,
+                          divisions: 100,
+                          label: sliderValue.round().toString(),
+                          onChanged: (double value) {
+                            setState(() {
+                              sliderValue = value;
+                            });
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }

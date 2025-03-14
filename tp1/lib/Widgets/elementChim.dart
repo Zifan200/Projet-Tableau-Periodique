@@ -14,7 +14,7 @@ class ElementChimique {
   final String? phase;
   final String? discoveredBy;
   final String? description;
-  final String? fait; // Ajout de la propriété 'fait'
+  final String? fait;
 
   ElementChimique({
     required this.numeroAtomique,
@@ -50,7 +50,7 @@ class ElementChimique {
       phase: json['phase'],
       discoveredBy: json['discovered_by'],
       description: json['description'],
-      fait: json['fait'], // Récupération de la valeur "fait" du JSON
+      fait: json['fait'],
     );
   }
 

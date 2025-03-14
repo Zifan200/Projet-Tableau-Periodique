@@ -191,9 +191,6 @@ class TableView extends StatelessWidget {
           double cellHeight = (constraints.maxHeight / 10).roundToDouble();
           double cellWidth = 66.0;
 
-          print('cellHeight: $cellHeight');
-          print('cellWidth: $cellWidth');
-
           return SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Container(
