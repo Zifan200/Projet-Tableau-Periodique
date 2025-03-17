@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:tp1/Widgets/elementChim.dart';
 import 'package:tp1/providers/provider.dart';
 
@@ -19,7 +20,7 @@ class ElementChimiqueWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     Color? backgroundColor;
 
-    if (ModeProvider().normal) {
+    if (Provider.of<ModeProvider>(context, listen: false).normal) {
       if (element.cpkHex != null && element.cpkHex!.isNotEmpty) {
         try {
           backgroundColor = Color(int.parse('0xFF${element.cpkHex}'));
@@ -27,9 +28,31 @@ class ElementChimiqueWidget extends StatelessWidget {
           backgroundColor = Colors.blueGrey;
         }
       }
-    } else if (ModeProvider().ebullition) {
-    } else if (ModeProvider().fusion) {}
-
+    } else if (Provider.of<ModeProvider>(context, listen: false).ebullition) {
+      if (element.boil != null) {
+        if (element.boil! >
+            Provider.of<ModeProvider>(context, listen: false).sliderValue) {
+          backgroundColor = Colors.red;
+        } else if (element.boil! <
+            Provider.of<ModeProvider>(context, listen: false).sliderValue) {
+          backgroundColor = Colors.blue;
+        } else {
+          backgroundColor = Colors.green;
+        }
+      }
+    } else if (Provider.of<ModeProvider>(context, listen: false).fusion) {
+      if (element.melt != null) {
+        if (element.melt! >
+            Provider.of<ModeProvider>(context, listen: false).sliderValue) {
+          backgroundColor = Colors.blue;
+        } else if (element.melt! <
+            Provider.of<ModeProvider>(context, listen: false).sliderValue) {
+          backgroundColor = Colors.grey;
+        } else {
+          backgroundColor = Colors.green;
+        }
+      }
+    }
     return Positioned(
       top: (element.ypos - 1) * cellHeight,
       left: (element.xpos - 1) * cellWidth,

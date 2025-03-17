@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:tp1/PeriodicTableJSON.json.dart';
 import 'package:tp1/Widgets/tableauPer.dart';
 import 'package:tp1/providers/provider.dart';
 import 'dart:convert';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => ModeProvider(),
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -39,6 +45,7 @@ class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
   double sliderValue = 0;
   double minValue = 0;
   double maxValue = 100;
+  String sliderLabel = '';
 
   void toggleSlider(bool isVisible, double min, double max) {
     setState(() {
@@ -46,16 +53,32 @@ class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
       minValue = min;
       maxValue = max;
       sliderValue = min;
+      Provider.of<ModeProvider>(context, listen: false).setSliderValue(min);
     });
   }
 
-  void updateSliderRange(String metric) {
+  void updateSliderRange(String metric, String label) {
     final jsonMap = json.decode(jsonTablePer);
     final elements = jsonMap['elements'] as List<dynamic>;
-    final values = elements.map((e) => e[metric]).whereType<double>().toList();
+
+    // Récupère toutes les valeurs numériques associées au metric (boil ou melt)
+    final values = elements
+        .map((e) => e[metric])
+        .where((value) => value != null && value is num)
+        .map((value) => value.toDouble())
+        .toList();
+
     if (values.isNotEmpty) {
-      toggleSlider(true, values.reduce((a, b) => a < b ? a : b),
-          values.reduce((a, b) => a > b ? a : b));
+      double minValue = values.reduce((a, b) => a < b ? a : b);
+      double maxValue = values.reduce((a, b) => a > b ? a : b);
+
+      toggleSlider(true, minValue, maxValue);
+
+      setState(() {
+        sliderLabel = label;
+      });
+    } else {
+      print('Aucune valeur valide trouvée pour "$metric".');
     }
   }
 
@@ -95,21 +118,24 @@ class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
                   title: const Text('Élément'),
                   onTap: () {
                     toggleSlider(false, 0, 100);
-                    ModeProvider().setNormal();
+                    Provider.of<ModeProvider>(context, listen: false)
+                        .setNormal();
                   },
                 ),
                 ListTile(
                   title: const Text('Ébullition'),
                   onTap: () {
-                    updateSliderRange('boil');
-                    ModeProvider().setEbullition();
+                    updateSliderRange('boil', 'Ébullition');
+                    Provider.of<ModeProvider>(context, listen: false)
+                        .setEbullition();
                   },
                 ),
                 ListTile(
                   title: const Text('Fusion'),
                   onTap: () {
-                    updateSliderRange('melt');
-                    ModeProvider().setFusion();
+                    updateSliderRange('melt', 'Fusion');
+                    Provider.of<ModeProvider>(context, listen: false)
+                        .setFusion();
                   },
                 ),
               ],
@@ -129,17 +155,26 @@ class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
               padding: const EdgeInsets.all(8.0),
               child: Column(
                 children: [
-                  Slider(
-                    value: sliderValue,
-                    min: minValue,
-                    max: maxValue,
-                    divisions: 100,
-                    label: sliderValue.toStringAsFixed(2),
-                    onChanged: (double value) {
-                      setState(() {
-                        sliderValue = value;
-                      });
-                    },
+                  Row(
+                    children: [
+                      Text(sliderLabel),
+                      Expanded(
+                        child: Slider(
+                          value: sliderValue,
+                          min: minValue,
+                          max: maxValue,
+                          divisions: 100,
+                          label: sliderValue.toStringAsFixed(2),
+                          onChanged: (double value) {
+                            setState(() {
+                              sliderValue = value;
+                              Provider.of<ModeProvider>(context, listen: false)
+                                  .setSliderValue(value);
+                            });
+                          },
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
