@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tp1/PeriodicTableJSON.json.dart';
 import 'package:tp1/Widgets/tableauPer.dart';
 import 'package:tp1/providers/provider.dart';
+import 'dart:convert';
 
 void main() {
   runApp(const MyApp());
@@ -36,11 +37,26 @@ class MyHomePageWithHamburger extends StatefulWidget {
 class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
   bool showSlider = false;
   double sliderValue = 0;
+  double minValue = 0;
+  double maxValue = 100;
 
-  void toggleSlider(bool isVisible) {
+  void toggleSlider(bool isVisible, double min, double max) {
     setState(() {
       showSlider = isVisible;
+      minValue = min;
+      maxValue = max;
+      sliderValue = min;
     });
+  }
+
+  void updateSliderRange(String metric) {
+    final jsonMap = json.decode(jsonTablePer);
+    final elements = jsonMap['elements'] as List<dynamic>;
+    final values = elements.map((e) => e[metric]).whereType<double>().toList();
+    if (values.isNotEmpty) {
+      toggleSlider(true, values.reduce((a, b) => a < b ? a : b),
+          values.reduce((a, b) => a > b ? a : b));
+    }
   }
 
   @override
@@ -78,21 +94,21 @@ class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
                 ListTile(
                   title: const Text('Élément'),
                   onTap: () {
-                    toggleSlider(false);
+                    toggleSlider(false, 0, 100);
                     ModeProvider().setNormal();
                   },
                 ),
                 ListTile(
                   title: const Text('Ébullition'),
                   onTap: () {
-                    toggleSlider(true);
+                    updateSliderRange('boil');
                     ModeProvider().setEbullition();
                   },
                 ),
                 ListTile(
                   title: const Text('Fusion'),
                   onTap: () {
-                    toggleSlider(true);
+                    updateSliderRange('melt');
                     ModeProvider().setFusion();
                   },
                 ),
@@ -115,10 +131,10 @@ class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
                 children: [
                   Slider(
                     value: sliderValue,
-                    min: 0,
-                    max: 100,
+                    min: minValue,
+                    max: maxValue,
                     divisions: 100,
-                    label: sliderValue.round().toString(),
+                    label: sliderValue.toStringAsFixed(2),
                     onChanged: (double value) {
                       setState(() {
                         sliderValue = value;

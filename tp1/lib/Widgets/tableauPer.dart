@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tp1/Widgets/elementChim.dart';
+import 'package:tp1/providers/provider.dart';
 
 class ElementChimiqueWidget extends StatelessWidget {
   final ElementChimique element;
@@ -18,13 +19,16 @@ class ElementChimiqueWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     Color? backgroundColor;
 
-    if (element.cpkHex != null && element.cpkHex!.isNotEmpty) {
-      try {
-        backgroundColor = Color(int.parse('0xFF${element.cpkHex}'));
-      } catch (e) {
-        backgroundColor = Colors.blueGrey;
+    if (ModeProvider().normal) {
+      if (element.cpkHex != null && element.cpkHex!.isNotEmpty) {
+        try {
+          backgroundColor = Color(int.parse('0xFF${element.cpkHex}'));
+        } catch (e) {
+          backgroundColor = Colors.blueGrey;
+        }
       }
-    }
+    } else if (ModeProvider().ebullition) {
+    } else if (ModeProvider().fusion) {}
 
     return Positioned(
       top: (element.ypos - 1) * cellHeight,
