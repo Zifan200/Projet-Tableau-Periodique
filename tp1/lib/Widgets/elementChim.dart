@@ -30,7 +30,7 @@ class ElementChimique {
     this.phase,
     this.discoveredBy,
     this.description,
-    this.fait, // Ajout dans le constructeur
+    this.fait,
   });
 
   factory ElementChimique.fromJson(Map<String, dynamic> json) {

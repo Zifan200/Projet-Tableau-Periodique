@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tp1/PeriodicTableJSON.json.dart';
 import 'package:tp1/Widgets/tableauPer.dart';
+import 'package:tp1/providers/provider.dart';
 
 void main() {
   runApp(const MyApp());
@@ -35,12 +36,10 @@ class MyHomePageWithHamburger extends StatefulWidget {
 class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
   bool showSlider = false;
   double sliderValue = 0;
-  String sliderLabel = ''; // Variable to hold the label for the slider
 
-  void toggleSlider(bool isVisible, String label) {
+  void toggleSlider(bool isVisible) {
     setState(() {
       showSlider = isVisible;
-      sliderLabel = label; // Set the label when toggling the slider
     });
   }
 
@@ -79,20 +78,22 @@ class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
                 ListTile(
                   title: const Text('Élément'),
                   onTap: () {
-                    toggleSlider(
-                        false, ''); // Hide the slider and clear the label
+                    toggleSlider(false);
+                    ModeProvider().setNormal();
                   },
                 ),
                 ListTile(
                   title: const Text('Ébullition'),
                   onTap: () {
-                    toggleSlider(true, 'Ébullition'); // Show slider with label
+                    toggleSlider(true);
+                    ModeProvider().setEbullition();
                   },
                 ),
                 ListTile(
                   title: const Text('Fusion'),
                   onTap: () {
-                    toggleSlider(true, 'Fusion'); // Show slider with label
+                    toggleSlider(true);
+                    ModeProvider().setFusion();
                   },
                 ),
               ],
@@ -112,25 +113,17 @@ class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
               padding: const EdgeInsets.all(8.0),
               child: Column(
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Text(sliderLabel), // Display the label here
-                      Expanded(
-                        child: Slider(
-                          value: sliderValue,
-                          min: 0,
-                          max: 100,
-                          divisions: 100,
-                          label: sliderValue.round().toString(),
-                          onChanged: (double value) {
-                            setState(() {
-                              sliderValue = value;
-                            });
-                          },
-                        ),
-                      ),
-                    ],
+                  Slider(
+                    value: sliderValue,
+                    min: 0,
+                    max: 100,
+                    divisions: 100,
+                    label: sliderValue.round().toString(),
+                    onChanged: (double value) {
+                      setState(() {
+                        sliderValue = value;
+                      });
+                    },
                   ),
                 ],
               ),
