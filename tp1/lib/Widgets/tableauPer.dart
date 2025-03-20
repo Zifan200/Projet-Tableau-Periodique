@@ -227,8 +227,7 @@ class TableView extends StatelessWidget {
           return SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Container(
-              width: cellWidth *
-                  18, // Ajustez la largeur selon le nombre d'éléments
+              width: cellWidth * 18,
               height: constraints.maxHeight,
               child: Stack(
                 children: [
@@ -252,8 +251,7 @@ class TableView extends StatelessWidget {
                         itemBuilder: (context, index) {
                           final element = elements[index];
                           return ListTile(
-                            title: Text(element
-                                .nom), // Assurez-vous d'afficher le nom de l'élément
+                            title: Text(element.nom),
                           );
                         },
                       ),
