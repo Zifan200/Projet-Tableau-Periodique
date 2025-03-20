@@ -47,6 +47,33 @@ class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
   double maxValue = 100;
   String sliderLabel = '';
 
+  String orientation = '';
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _detectOrientation();
+    });
+  }
+
+  void _detectOrientation() {
+    final currentOrientation = MediaQuery.of(context).orientation;
+    setState(() {
+      orientation =
+          currentOrientation == Orientation.portrait ? 'Portrait' : 'Paysage';
+      if (currentOrientation == Orientation.portrait) {
+        Provider.of<ModeProvider>(context, listen: false).setPortrait();
+      } else {
+        Provider.of<ModeProvider>(context, listen: false).setLandscape();
+      }
+    });
+  }
+
+  Future<Map<String, dynamic>> _loadJsonData() async {
+    return json.decode(jsonTablePer);
+  }
+
   void toggleSlider(bool isVisible, double min, double max) {
     setState(() {
       showSlider = isVisible;
@@ -57,11 +84,7 @@ class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
     });
   }
 
-  void updateSliderRange(String metric, String label) {
-    final jsonMap = json.decode(jsonTablePer);
-    final elements = jsonMap['elements'] as List<dynamic>;
-
-    // Récupère toutes les valeurs numériques associées au metric (boil ou melt)
+  void updateSliderRange(String metric, String label, List<dynamic> elements) {
     final values = elements
         .map((e) => e[metric])
         .where((value) => value != null && value is num)
@@ -86,13 +109,7 @@ class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            const SizedBox(width: 10),
-            Text(widget.title),
-          ],
-        ),
+        title: Text(widget.title),
       ),
       drawer: Drawer(
         child: ListView(
@@ -102,43 +119,52 @@ class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
               height: 120,
               color: Colors.lightBlue,
               child: const Center(
-                child: Text(
-                  'Menu',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                  ),
-                ),
+                child: Text('Menu',
+                    style: TextStyle(color: Colors.white, fontSize: 20)),
               ),
             ),
-            ExpansionTile(
-              title: const Text('Menu Déroulant'),
-              children: [
-                ListTile(
-                  title: const Text('Élément'),
-                  onTap: () {
-                    toggleSlider(false, 0, 100);
-                    Provider.of<ModeProvider>(context, listen: false)
-                        .setNormal();
-                  },
-                ),
-                ListTile(
-                  title: const Text('Ébullition'),
-                  onTap: () {
-                    updateSliderRange('boil', 'Ébullition');
-                    Provider.of<ModeProvider>(context, listen: false)
-                        .setEbullition();
-                  },
-                ),
-                ListTile(
-                  title: const Text('Fusion'),
-                  onTap: () {
-                    updateSliderRange('melt', 'Fusion');
-                    Provider.of<ModeProvider>(context, listen: false)
-                        .setFusion();
-                  },
-                ),
-              ],
+            FutureBuilder<Map<String, dynamic>>(
+              future: _loadJsonData(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                } else if (snapshot.hasError) {
+                  return Text('Erreur: ${snapshot.error}');
+                } else {
+                  final jsonMap = snapshot.data!;
+                  final elements = jsonMap['elements'] as List<dynamic>;
+
+                  return ExpansionTile(
+                    title: const Text('Menu Déroulant'),
+                    children: [
+                      ListTile(
+                        title: const Text('Élément'),
+                        onTap: () {
+                          toggleSlider(false, 0, 100);
+                          Provider.of<ModeProvider>(context, listen: false)
+                              .setNormal();
+                        },
+                      ),
+                      ListTile(
+                        title: const Text('Ébullition'),
+                        onTap: () {
+                          updateSliderRange('boil', 'Ébullition', elements);
+                          Provider.of<ModeProvider>(context, listen: false)
+                              .setEbullition();
+                        },
+                      ),
+                      ListTile(
+                        title: const Text('Fusion'),
+                        onTap: () {
+                          updateSliderRange('melt', 'Fusion', elements);
+                          Provider.of<ModeProvider>(context, listen: false)
+                              .setFusion();
+                        },
+                      ),
+                    ],
+                  );
+                }
+              },
             ),
           ],
         ),
@@ -146,35 +172,34 @@ class _MyHomePageWithHamburgerState extends State<MyHomePageWithHamburger> {
       body: Column(
         children: [
           Expanded(
-            child: TableView(
-              jsonTablePer: jsonTablePer,
-            ),
+            child: TableView(jsonTablePer: jsonTablePer),
           ),
           if (showSlider)
             Padding(
               padding: const EdgeInsets.all(8.0),
-              child: Column(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Text(sliderLabel),
-                      Expanded(
-                        child: Slider(
-                          value: sliderValue,
-                          min: minValue,
-                          max: maxValue,
-                          divisions: 100,
-                          label: sliderValue.toStringAsFixed(2),
-                          onChanged: (double value) {
-                            setState(() {
-                              sliderValue = value;
-                              Provider.of<ModeProvider>(context, listen: false)
-                                  .setSliderValue(value);
-                            });
-                          },
-                        ),
-                      ),
-                    ],
+                  Text(
+                    sliderLabel,
+                    style: TextStyle(fontSize: 16),
+                  ),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: Slider(
+                      value: sliderValue,
+                      min: minValue,
+                      max: maxValue,
+                      divisions: 100,
+                      label: sliderValue.toStringAsFixed(2),
+                      onChanged: (double value) {
+                        setState(() {
+                          sliderValue = value;
+                          Provider.of<ModeProvider>(context, listen: false)
+                              .setSliderValue(value);
+                        });
+                      },
+                    ),
                   ),
                 ],
               ),

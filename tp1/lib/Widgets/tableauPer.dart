@@ -19,6 +19,7 @@ class ElementChimiqueWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Color? backgroundColor;
+    bool isPortrait = Provider.of<ModeProvider>(context).portrait;
 
     if (Provider.of<ModeProvider>(context, listen: false).normal) {
       if (element.cpkHex != null && element.cpkHex!.isNotEmpty) {
@@ -163,7 +164,8 @@ class ElementChimiqueWidget extends StatelessWidget {
                 top: 4.0,
                 left: 4.0,
                 child: Text(
-                  element.numeroAtomique.toStringAsFixed(0),
+                  // Affiche uniquement le numéro atomique si en mode portrait
+                  isPortrait ? element.numeroAtomique.toStringAsFixed(0) : '',
                   style: TextStyle(fontSize: 10, color: Colors.black),
                 ),
               ),
@@ -171,7 +173,8 @@ class ElementChimiqueWidget extends StatelessWidget {
                 top: 4.0,
                 right: 4.0,
                 child: Text(
-                  element.masseAtomique != null
+                  // Affiche la masse atomique seulement si en mode portrait
+                  isPortrait && element.masseAtomique != null
                       ? element.masseAtomique!.toStringAsFixed(2)
                       : '',
                   style: TextStyle(fontSize: 10, color: Colors.black),
@@ -188,10 +191,12 @@ class ElementChimiqueWidget extends StatelessWidget {
                           fontWeight: FontWeight.bold,
                           color: Colors.black),
                     ),
-                    Text(
-                      element.nom,
-                      style: TextStyle(fontSize: 9, color: Colors.black),
-                    ),
+                    // Si en mode portrait, afficher le nom de l'élément
+                    if (isPortrait)
+                      Text(
+                        element.nom,
+                        style: TextStyle(fontSize: 9, color: Colors.black),
+                      ),
                   ],
                 ),
               ),
@@ -211,12 +216,13 @@ class TableView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final elements = ElementChimique.fromJsonList(jsonTablePer);
+    bool isPortrait = Provider.of<ModeProvider>(context).portrait;
 
     return Scaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
           double cellHeight = (constraints.maxHeight / 10).roundToDouble();
-          double cellWidth = 66.0;
+          double cellWidth = (constraints.maxHeight / 10).roundToDouble();
 
           return SingleChildScrollView(
             scrollDirection: Axis.horizontal,

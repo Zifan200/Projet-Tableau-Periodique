@@ -8,6 +8,8 @@ class ElementChimique {
   final double? masseAtomique;
   final int xpos;
   final int ypos;
+  final int wxpos;
+  final int wypos;
   final double? boil;
   final double? melt;
   final String? category;
@@ -24,6 +26,8 @@ class ElementChimique {
     this.masseAtomique,
     required this.xpos,
     required this.ypos,
+    required this.wxpos,
+    required this.wypos,
     this.boil,
     this.melt,
     this.category,
@@ -44,6 +48,8 @@ class ElementChimique {
           : null,
       xpos: json['xpos'] ?? 0,
       ypos: json['ypos'] ?? 0,
+      wxpos: json['wxpos'] ?? 0,
+      wypos: json['wypos'] ?? 0,
       boil: json['boil'] != null ? (json['boil'] as num).toDouble() : null,
       melt: json['melt'] != null ? (json['melt'] as num).toDouble() : null,
       category: json['category'],

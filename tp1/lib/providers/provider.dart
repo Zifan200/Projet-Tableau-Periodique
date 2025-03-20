@@ -5,11 +5,13 @@ class ModeProvider extends ChangeNotifier {
   bool _ebullition = false;
   bool _fusion = false;
   double _sliderValue = 0;
+  bool _portrait = true;
 
   bool get normal => _normal;
   bool get ebullition => _ebullition;
   bool get fusion => _fusion;
   double get sliderValue => _sliderValue;
+  bool get portrait => _portrait;
 
   void setNormal() {
     _normal = true;
@@ -29,6 +31,16 @@ class ModeProvider extends ChangeNotifier {
     _normal = false;
     _ebullition = false;
     _fusion = true;
+    notifyListeners();
+  }
+
+  void setPortrait() {
+    _portrait = true;
+    notifyListeners();
+  }
+
+  void setLandscape() {
+    _portrait = false;
     notifyListeners();
   }
 
