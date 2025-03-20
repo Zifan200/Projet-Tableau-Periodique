@@ -227,17 +227,39 @@ class TableView extends StatelessWidget {
           return SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Container(
-              width: cellWidth * 18,
+              width: cellWidth *
+                  18, // Ajustez la largeur selon le nombre d'éléments
               height: constraints.maxHeight,
               child: Stack(
-                children: elements.map((element) {
-                  return ElementChimiqueWidget(
-                    element: element,
-                    cellHeight: cellHeight,
-                    cellWidth: cellWidth,
-                    elements: elements,
-                  );
-                }).toList(),
+                children: [
+                  // Ancien code avec Stack
+                  ...elements.map((element) {
+                    return ElementChimiqueWidget(
+                      element: element,
+                      cellHeight: cellHeight,
+                      cellWidth: cellWidth,
+                      elements: elements,
+                    );
+                  }).toList(),
+                  Positioned(
+                    left: cellWidth * 18,
+                    top: 0,
+                    bottom: 0,
+                    child: Container(
+                      width: 200, // Largeur de la ListView
+                      child: ListView.builder(
+                        itemCount: elements.length,
+                        itemBuilder: (context, index) {
+                          final element = elements[index];
+                          return ListTile(
+                            title: Text(element
+                                .nom), // Assurez-vous d'afficher le nom de l'élément
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           );
