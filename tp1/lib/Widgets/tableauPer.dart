@@ -63,8 +63,11 @@ class ElementChimiqueWidget extends StatelessWidget {
 
           showDialog(
             context: context,
+            // DIDIER: Ici on aurait du mettre le code dans un autre fichier pour la lisibilité
             builder: (context) => StatefulBuilder(
               builder: (context, setState) {
+                // DIDIER: L'énoncé demandait d'implémenter une page avec navigation. 
+                // Ici c'est une implémentation qui semble utiliser les requis de l'énoncé de 2024
                 return AlertDialog(
                   title: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
