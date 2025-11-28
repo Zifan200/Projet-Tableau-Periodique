@@ -1,1 +1,1 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/YhiDzLg6)
+DESCRIPTION : Ce projet est une application Flutter permettant de visualiser le tableau périodique et d’accéder aux détails d’un élément en cliquant dessus
